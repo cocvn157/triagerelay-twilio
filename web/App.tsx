@@ -214,6 +214,18 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    const isStaticHost =
+      window.location.hostname.endsWith("github.io") ||
+      window.location.protocol === "file:";
+
+    if (isStaticHost) {
+      setServerAvailable(false);
+      connectOrInitSession("en-US", false);
+      return () => {
+        active = false;
+      };
+    }
+
     fetch("/health")
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("no server"))))
       .then((data: { ok?: boolean; service?: string }) => {
