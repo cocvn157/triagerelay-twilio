@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: triagerelay-twilio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8787"
+      - key: PUBLIC_HOST
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: ONCALL_CLINICIAN_NUMBER
+        value: "+18005550142"
+      - key: ONCALL_WEBHOOK_URL
+        sync: false
+      - key: VERIFY_TWILIO_SIGNATURE
+        value: "false"
+      - key: LLM_PROVIDER
+        value: deterministic
+      - key: GEMINI_API_KEY
+        sync: false
